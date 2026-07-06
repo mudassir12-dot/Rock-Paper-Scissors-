@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock • Paper • Scissors — Arena</title>
+
+<!-- Google Fonts: Orbitron for the glowing display title, Outfit for everything else -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== ANIMATED BACKGROUND (decorative, CSS-only) ===================== -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-orb bg-orb--cyan"></div>
+    <div class="bg-orb bg-orb--purple"></div>
+    <div class="bg-orb bg-orb--blue"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-particles">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- ===================== TOP UTILITY BAR ===================== -->
+  <div class="utility-bar">
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" aria-pressed="false">
+      <span class="icon-btn__glyph" data-icon-dark>🌙</span>
+      <span class="icon-btn__glyph" data-icon-light>☀️</span>
+    </button>
+    <button id="sound-toggle" class="icon-btn" type="button" aria-label="Mute or unmute sound effects" aria-pressed="false">
+      <span class="icon-btn__glyph" data-icon-on>🔊</span>
+      <span class="icon-btn__glyph" data-icon-off>🔇</span>
+    </button>
+  </div>
+
+  <!-- ===================== MAIN GAME CARD ===================== -->
+  <main class="game-card" role="main">
+
+    <header class="game-header">
+      <h1 class="title">
+        <span class="title__word">ROCK</span>
+        <span class="title__dot" aria-hidden="true">•</span>
+        <span class="title__word">PAPER</span>
+        <span class="title__dot" aria-hidden="true">•</span>
+        <span class="title__word">SCISSORS</span>
+      </h1>
+      <p class="subtitle" id="round-counter">Round 1</p>
+    </header>
+
+    <!-- ===================== CHOICE BUTTONS ===================== -->
+    <section class="choices" aria-label="Choose your move">
+      <button class="choice" id="rock" type="button" aria-label="Play Rock">
+        <span class="choice__ring"></span>
+        <img src="image/rock.png" alt="Rock">
+        <span class="choice__label">Rock</span>
+      </button>
+      <button class="choice" id="paper" type="button" aria-label="Play Paper">
+        <span class="choice__ring"></span>
+        <img src="image/paper.png" alt="Paper">
+        <span class="choice__label">Paper</span>
+      </button>
+      <button class="choice" id="scissors" type="button" aria-label="Play Scissors">
+        <span class="choice__ring"></span>
+        <img src="image/scissors.png" alt="Scissors">
+        <span class="choice__label">Scissors</span>
+      </button>
+    </section>
+
+    <!-- ===================== YOUR CHOICE / COMPUTER CHOICE PREVIEW ===================== -->
+    <section class="face-off" aria-label="Round preview" aria-live="polite">
+      <div class="face-off__side" id="player-face">
+        <span class="face-off__tag">👤 You</span>
+        <div class="face-off__frame">
+          <img id="player-choice-img" src="" alt="" hidden>
+          <span class="face-off__placeholder" id="player-placeholder">?</span>
+        </div>
+      </div>
+
+      <div class="face-off__vs" aria-hidden="true">VS</div>
+
+      <div class="face-off__side" id="computer-face">
+        <span class="face-off__tag">🤖 Computer</span>
+        <div class="face-off__frame">
+          <img id="comp-choice-img" src="" alt="" hidden>
+          <span class="face-off__placeholder" id="comp-placeholder">?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STATUS / MESSAGE PANEL ===================== -->
+    <div class="msg-container">
+      <p id="msg" role="status">Play your move</p>
+    </div>
+
+    <!-- ===================== SCOREBOARD ===================== -->
+    <section class="score-board" aria-label="Scoreboard">
+      <div class="score-card score-card--player">
+        <span class="score-card__icon" aria-hidden="true">👤</span>
+        <p id="user-score" class="score-card__value">0</p>
+        <p class="score-card__label">You</p>
+      </div>
+      <div class="score-card score-card--computer">
+        <span class="score-card__icon" aria-hidden="true">🤖</span>
+        <p id="comp-score" class="score-card__value">0</p>
+        <p class="score-card__label">Computer</p>
+      </div>
+    </section>
+
+    <!-- ===================== RESET ===================== -->
+    <div class="actions">
+      <button id="reset-btn" class="reset-btn" type="button">
+        <span aria-hidden="true">⟳</span> Reset Game
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ===================== SOUND EFFECTS ===================== -->
+  <!--
+    Optional sound effects. No audio files are bundled with this project.
+    Drop your own files into a "sounds/" folder next to this HTML file using
+    these exact names, and playback will work automatically:
+      sounds/click.mp3  -> played when a choice is picked
+      sounds/win.mp3     -> played on a win
+      sounds/lose.mp3     -> played on a loss
+      sounds/draw.mp3     -> played on a draw
+    Until then these tags simply have no source and app.js safely no-ops.
+  -->
+  <audio id="sound-click" preload="none"></audio>
+  <audio id="sound-win" preload="none"></audio>
+  <audio id="sound-lose" preload="none"></audio>
+  <audio id="sound-draw" preload="none"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
